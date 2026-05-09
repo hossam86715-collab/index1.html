@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آلة حاسبة الأساطير ⚡</title>
+    <style>
+        :root {
+            --bg: #121212;
+            --calc-bg: #1e1e1e;
+            --display: #000;
+            --btn-num: #333;
+            --btn-op: #ff9500;
+            --btn-special: #a5a5a5;
+            --accent: #00ffcc;
+        }
+
+        body {
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .calculator {
+            background: var(--calc-bg);
+            padding: 20px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8), inset 0 0 10px rgba(255,255,255,0.05);
+            width: 340px;
+        }
+
+        .display {
+            background: var(--display);
+            color: var(--accent);
+            text-align: right;
+            padding: 20px;
+            font-size: 32px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            min-height: 60px;
+            box-shadow: inset 0 0 15px rgba(0, 255, 204, 0.2);
+            word-wrap: break-word;
+            font-family: 'Courier New', monospace;
+        }
+
+        .history {
+            color: #666;
+            font-size: 14px;
+            height: 20px;
+            margin-bottom: 5px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            height: 65px;
+            border-radius: 18px;
+            border: none;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            color: white;
+            box-shadow: 0 4px #000;
+        }
+
+        button:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        .num { background: var(--btn-num); }
+        .op { background: var(--btn-op); color: white; }
+        .special { background: var(--btn-special); color: black; }
+        .equal { 
+            background: var(--accent); 
+            color: black; 
+            grid-column: span 2; 
+        }
+
+        .scientific {
+            background: #2a2a2a;
+            color: var(--accent);
+            font-size: 16px;
+        }
+
+        h2 { color: #555; text-align: center; font-size: 14px; margin-top: 0; }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <h2>HOSSAM CALCULATOR PRO</h2>
+        <div class="history" id="history"></div>
+        <div class="display" id="screen">0</div>
+        
+        <div class="buttons">
+            <button class="scientific" onclick="append('Math.sin(')">sin</button>
+            <button class="scientific" onclick="append('Math.cos(')">cos</button>
+            <button class="scientific" onclick="append('Math.sqrt(')">√</button>
+            <button class="special" onclick="clearScreen()">AC</button>
+
+            <button class="num" onclick="append('7')">7</button>
+            <button class="num" onclick="append('8')">8</button>
+            <button class="num" onclick="append('9')">9</button>
+            <button class="op" onclick="append('/')">÷</button>
+
+            <button class="num" onclick="append('4')">4</button>
+            <button class="num" onclick="append('5')">5</button>
+            <button class="num" onclick="append('6')">6</button>
+            <button class="op" onclick="append('*')">×</button>
+
+            <button class="num" onclick="append('1')">1</button>
+            <button class="num" onclick="append('2')">2</button>
+            <button class="num" onclick="append('3')">3</button>
+            <button class="op" onclick="append('-')">-</button>
+
+            <button class="num" onclick="append('0')">0</button>
+            <button class="num" onclick="append('.')">.</button>
+            <button class="equal" onclick="calculate()">=</button>
+            <button class="op" onclick="append('+')">+</button>
+        </div>
+    </div>
+
+    <script>
+        let screen = document.getElementById('screen');
+        let history = document.getElementById('history');
+
+        function append(value) {
+            if (screen.innerText === '0' && value !== '.') {
+                screen.innerText = value;
+            } else {
+                screen.innerText += value;
+            }
+        }
+
+        function clearScreen() {
+            screen.innerText = '0';
+            history.innerText = '';
+        }
+
+        function calculate() {
+            try {
+                let expression = screen.innerText;
+                // تحويل العلامات لتفهمها البرمجة
+                let result = eval(expression.replace('×', '*').replace('÷', '/'));
+                history.innerText = expression + " =";
+                screen.innerText = result;
+            } catch (error) {
+                screen.innerText = "Error";
+                setTimeout(clearScreen, 1500);
+            }
+        }
+    </script>
+</body>
+</html>
